@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Consent WhatsApp Sender</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <main class="app">
+    <header class="hero">
+      <div>
+        <p class="eyebrow">WhatsApp Web Automation</p>
+        <h1>Consent Sender</h1>
+      </div>
+      <span id="connectionBadge" class="badge">Checking tab…</span>
+    </header>
+
+    <section class="notice" role="alert">
+      Use this tool only for contacts who have given consent. Avoid bulk spam. Excessive sending may restrict your WhatsApp account.
+    </section>
+
+    <section class="card">
+      <div class="section-title">
+        <h2>1. Import CSV</h2>
+        <span id="csvCount">No contacts</span>
+      </div>
+      <label class="file-drop">
+        <input id="csvFile" type="file" accept=".csv,text/csv">
+        <strong>Choose CSV file</strong>
+        <small>Required columns: name, phone, message</small>
+      </label>
+      <p class="hint">Messages are stored locally in this popup only. Contacts are not scraped from WhatsApp.</p>
+    </section>
+
+    <section class="card grid two">
+      <label>
+        <span>Message template</span>
+        <textarea id="template" rows="4" placeholder="Hi {name}, {message}"></textarea>
+        <small>Variables: {name}, {phone}, {message}</small>
+      </label>
+      <label>
+        <span>Default message</span>
+        <textarea id="defaultMessage" rows="4" placeholder="Hello {name}"></textarea>
+        <small>Used when CSV message is empty.</small>
+      </label>
+    </section>
+
+    <section class="card grid three">
+      <label>
+        <span>Base delay (sec)</span>
+        <input id="delay" type="number" min="15" value="30">
+      </label>
+      <label>
+        <span>Random extra delay</span>
+        <select id="randomDelay">
+          <option value="0">Off</option>
+          <option value="15">0–15 sec</option>
+          <option value="30">0–30 sec</option>
+          <option value="60">0–60 sec</option>
+        </select>
+      </label>
+      <label>
+        <span>Daily limit (optional)</span>
+        <input id="dailyLimit" type="number" min="0" placeholder="0 = no limit">
+      </label>
+    </section>
+
+    <section class="card controls">
+      <button id="startBtn" class="primary">Start</button>
+      <button id="pauseBtn" disabled>Pause</button>
+      <button id="resumeBtn" disabled>Resume</button>
+      <button id="stopBtn" class="danger" disabled>Stop</button>
+      <button id="exportBtn" disabled>Export Report</button>
+    </section>
+
+    <section class="card">
+      <div class="section-title">
+        <h2>Progress</h2>
+        <span id="stateLabel">Idle</span>
+      </div>
+      <div class="bar"><div id="progressBar"></div></div>
+      <div class="stats">
+        <span>Total <b id="total">0</b></span>
+        <span>Pending <b id="pending">0</b></span>
+        <span>Sent <b id="sent">0</b></span>
+        <span>Failed <b id="failed">0</b></span>
+        <span>Skipped <b id="skipped">0</b></span>
+      </div>
+      <p id="status" class="status">Load a CSV to begin.</p>
+    </section>
+
+    <section class="card table-card">
+      <div class="section-title"><h2>Sending report</h2></div>
+      <table>
+        <thead><tr><th>#</th><th>Name</th><th>Phone</th><th>Status</th><th>Detail</th></tr></thead>
+        <tbody id="reportBody"><tr><td colspan="5" class="empty">No report yet.</td></tr></tbody>
+      </table>
+    </section>
+  </main>
+
+  <dialog id="confirmDialog">
+    <form method="dialog" class="modal">
+      <h2>Confirm consent-based sending</h2>
+      <p>Only continue if every recipient gave consent and you understand WhatsApp may restrict accounts for excessive or unwanted messages.</p>
+      <label class="check"><input id="consentCheck" type="checkbox"> I confirm these are consent-based contacts.</label>
+      <div class="modal-actions">
+        <button value="cancel">Cancel</button>
+        <button id="confirmStart" class="primary" value="confirm" disabled>Start sending</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script src="popup.js"></script>
+</body>
+</html>
